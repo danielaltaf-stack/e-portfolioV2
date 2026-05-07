@@ -1,0 +1,166 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Daniel Altaf — Contact</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+<nav>
+  <a class="nav-brand" href="../index.html">DA</a>
+  <ul>
+    <li><a href="../index.html">profil</a></li>
+    <li><a href="veille.html">veille</a></li>
+    <li><a href="cv.html">cv & parcours</a></li>
+    <li><a href="synthese.html">synthèse</a></li>
+    <li><a href="inspirations.html">inspirations</a></li>
+    <li><a href="photographie.html">photo</a></li>
+    <li><a href="contact.html" class="active">contact</a></li>
+  <li class="dropdown">
+      <button class="dropbtn">compétences ▼</button>
+      <div class="dropdown-content">
+        <a href="gerer-patrimoine.html">Gérer le patrimoine</a>
+        <a href="repondre-incidents.html">Répondre aux incidents et aux demandes</a>
+        <a href="developper-presence.html">Développer la présence en ligne</a>
+        <a href="travailler-projet.html">Travailler en mode projet</a>
+        <a href="mettre-a-disposition.html">Mettre à disposition un service</a>
+        <a href="organiser-developpement.html">Organiser son développement</a>
+      </div>
+    </li>
+  </ul>
+</nav>
+
+<main>
+
+  <div class="page-header">
+    <h1>Contact</h1>
+    <p>Pour un stage, une alternance, ou juste échanger — je réponds en général sous 24h.</p>
+  </div>
+
+  <div class="contact-wrap">
+
+    <!-- FORMULAIRE -->
+    <div>
+      <h2 style="margin-top:0;">// formulaire</h2>
+
+      <div class="form-group">
+        <label for="name">Nom</label>
+        <input type="text" id="name" placeholder="Votre nom">
+      </div>
+
+      <div class="form-group">
+        <label for="email">Email *</label>
+        <input type="email" id="email" placeholder="votre@email.com">
+      </div>
+
+      <div class="form-group">
+        <label for="objet">Objet</label>
+        <input type="text" id="objet" placeholder="Stage, alternance, autre...">
+      </div>
+
+      <div class="form-group">
+        <label for="message">Message *</label>
+        <textarea id="message" placeholder="Votre message..."></textarea>
+      </div>
+
+      <button class="btn" id="sendBtn">Envoyer</button>
+      <p id="formNote" style="font-size:11.5px; color:var(--muted); margin-top:12px; display:none;"></p>
+
+      <p style="font-size:11.5px; color:var(--muted); margin-top:20px;">
+        * Champs requis. Ce formulaire est indicatif — le moyen le plus direct reste l'email ci-contre.
+      </p>
+    </div>
+
+    <!-- INFOS DIRECTES -->
+    <div>
+      <h2 style="margin-top:0;">// coordonnées</h2>
+
+      <div class="contact-info-item">
+        <span class="contact-label">Email</span>
+        <span class="contact-value">
+          <a href="mailto:altaf.daniel09@gmail.com">altaf.daniel09@gmail.com</a>
+        </span>
+      </div>
+
+      <div class="contact-info-item">
+        <span class="contact-label">Lieu</span>
+        <span class="contact-value">Toulouse, Haute-Garonne</span>
+      </div>
+
+      <div class="contact-info-item">
+        <span class="contact-label">Statut</span>
+        <span class="contact-value">Étudiant BTS SIO SISR — 2ème année</span>
+      </div>
+
+      <div class="contact-info-item">
+        <span class="contact-label">Dispo</span>
+        <span class="contact-value">Stage / alternance — à partir de juin 2025</span>
+      </div>
+
+      <hr style="margin:20px 0;">
+
+      <h2 style="margin-top:0;">// réseaux</h2>
+
+      <div class="contact-info-item">
+        <span class="contact-label">LinkedIn</span>
+        <span class="contact-value">
+          <a href="https://www.linkedin.com/in/daniel-altaf-b392b427b/" target="_blank">daniel-altaf</a>
+        </span>
+      </div>
+
+      <div class="contact-info-item">
+        <span class="contact-label">GitHub</span>
+        <span class="contact-value">
+          <a href="https://github.com/Danmisc" target="_blank">Danmisc</a>
+        </span>
+      </div>
+
+      <div class="contact-info-item">
+        <span class="contact-label">Instagram</span>
+        <span class="contact-value">
+          <a href="https://www.instagram.com/transpareo_/" target="_blank">@transpareo_</a>
+        </span>
+      </div>
+
+    </div>
+
+  </div>
+
+</main>
+
+<footer>
+  <span>Daniel Altaf — BTS SIO SISR 2025</span>
+  <span>Toulouse, France</span>
+</footer>
+
+<script>
+  document.getElementById('sendBtn').addEventListener('click', () => {
+    const email = document.getElementById('email').value.trim();
+    const message = document.getElementById('message').value.trim();
+    const note = document.getElementById('formNote');
+
+    if (!email || !message) {
+      note.textContent = '> Veuillez remplir les champs requis (email + message).';
+      note.style.color = 'var(--accent)';
+      note.style.display = 'block';
+      return;
+    }
+
+    // simulation envoi
+    note.textContent = '> Message reçu. Je vous répondrai dans les 24h.';
+    note.style.color = '#4caf50';
+    note.style.display = 'block';
+    document.getElementById('name').value = '';
+    document.getElementById('email').value = '';
+    document.getElementById('objet').value = '';
+    document.getElementById('message').value = '';
+  });
+</script>
+
+</body>
+</html>
+
+
+

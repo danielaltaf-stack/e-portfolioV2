@@ -1,0 +1,1921 @@
+/* ============================================
+   LIGUE BASKETBALL - STYLESHEET
+   Version: 1.0
+   Auteur: [Votre Nom]
+   Description: Design moderne et professionnel pour site de ligue sportive
+   ============================================ */
+
+/* === VARIABLES CSS === */
+:root {
+    /* Couleurs principales */
+    --primary-color: #FF6B35;
+    --primary-dark: #E5522D;
+    --secondary-color: #004E89;
+    --secondary-dark: #003A66;
+    
+    /* Couleurs neutres */
+    --dark: #1A1A2E;
+    --dark-light: #2D2D44;
+    --gray: #6C757D;
+    --gray-light: #E9ECEF;
+    --white: #FFFFFF;
+    --background: #F8F9FA;
+    
+    /* Couleurs d'état */
+    --success: #28A745;
+    --warning: #FFC107;
+    --danger: #DC3545;
+    
+    /* Typographie */
+    --font-display: 'Bebas Neue', cursive;
+    --font-body: 'Inter', sans-serif;
+    
+    /* Espacements */
+    --spacing-xs: 0.5rem;
+    --spacing-sm: 1rem;
+    --spacing-md: 2rem;
+    --spacing-lg: 4rem;
+    --spacing-xl: 6rem;
+    
+    /* Ombres */
+    --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.1);
+    --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.15);
+    --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.2);
+    
+    /* Transitions */
+    --transition-fast: 0.2s ease;
+    --transition-base: 0.3s ease;
+    --transition-slow: 0.5s ease;
+    
+    /* Border radius */
+    --radius-sm: 4px;
+    --radius-md: 8px;
+    --radius-lg: 16px;
+    --radius-xl: 24px;
+}
+
+/* === RESET & BASE === */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    font-size: 16px;
+}
+
+body {
+    font-family: var(--font-body);
+    line-height: 1.6;
+    color: var(--dark);
+    background-color: var(--background);
+    overflow-x: hidden;
+}
+
+/* === TYPOGRAPHIE === */
+h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    line-height: 1.2;
+    color: var(--dark);
+    letter-spacing: 0.5px;
+}
+
+h1 { font-size: 3.5rem; }
+h2 { font-size: 2.5rem; }
+h3 { font-size: 1.8rem; }
+h4 { font-size: 1.4rem; }
+h5 { font-size: 1.2rem; }
+h6 { font-size: 1rem; }
+
+p {
+    margin-bottom: 1rem;
+    color: var(--gray);
+}
+
+a {
+    color: var(--primary-color);
+    text-decoration: none;
+    transition: color var(--transition-fast);
+}
+
+a:hover {
+    color: var(--primary-dark);
+}
+
+/* === UTILITAIRES === */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 var(--spacing-md);
+}
+
+/* === HEADER === */
+.site-header {
+    background: linear-gradient(135deg, var(--dark) 0%, var(--dark-light) 100%);
+    padding: var(--spacing-md) 0;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: var(--shadow-md);
+    animation: slideDown 0.5s ease;
+    transform: translateY(0);
+    transition: transform 0.28s ease, box-shadow 0.2s ease;
+    will-change: transform;
+}
+
+@keyframes slideDown {
+    from {
+        transform: translateY(-100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+/* Hidden header (scrolling down or when anchor clicked) */
+.site-header.header-hidden {
+    transform: translateY(-100%);
+    pointer-events: none;
+}
+
+/* Ensure header is visible at the very top */
+.site-header.at-top {
+    transform: translateY(0);
+    pointer-events: auto;
+}
+
+.header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--spacing-md);
+}
+
+.logo-section {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+}
+
+.logo-placeholder {
+    animation: rotate 20s linear infinite;
+}
+
+@keyframes rotate {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+.logo-text h1 {
+    color: var(--white);
+    font-size: 1.8rem;
+    margin: 0;
+    letter-spacing: 2px;
+}
+
+.tagline {
+    color: var(--primary-color);
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin: 0;
+}
+
+.main-nav ul {
+    display: flex;
+    list-style: none;
+    gap: var(--spacing-sm);
+    align-items: center;
+}
+
+.nav-link {
+    color: var(--white);
+    font-weight: 500;
+    padding: var(--spacing-xs) var(--spacing-sm);
+    border-radius: var(--radius-sm);
+    transition: all var(--transition-fast);
+    position: relative;
+}
+
+.nav-link::before {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 2px;
+    background-color: var(--primary-color);
+    transition: width var(--transition-base);
+}
+
+.nav-link:hover::before {
+    width: 80%;
+}
+
+.nav-link:hover {
+    color: var(--primary-color);
+}
+
+.contact {
+    margin: auto;
+    display: flex;
+}
+
+.contact-btn {
+    background-color: var(--primary-color);
+    color: var(--white);
+    border-radius: var(--radius-md);
+}
+
+.contact-btn:hover {
+    background-color: var(--primary-dark);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+
+/* === HERO SECTION === */
+.hero {
+    position: relative;
+    background: linear-gradient(135deg, var(--secondary-dark) 0%, var(--secondary-color) 50%, var(--primary-color) 100%);
+    min-height: 500px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--spacing-xl) var(--spacing-md);
+    overflow: hidden;
+}
+
+.hero::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image: 
+        repeating-linear-gradient(45deg, transparent, transparent 35px, rgba(255,255,255,.05) 35px, rgba(255,255,255,.05) 70px);
+    animation: moveStripes 20s linear infinite;
+}
+
+@keyframes moveStripes {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(70px); }
+}
+
+.hero-content {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    max-width: 800px;
+    animation: fadeInUp 1s ease;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.hero-subtitle {
+    color: var(--white);
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: var(--spacing-sm);
+    opacity: 0.9;
+}
+
+.hero-title {
+    color: var(--white);
+    font-size: 4rem;
+    margin-bottom: var(--spacing-md);
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+}
+
+.hero-description {
+    color: var(--white);
+    font-size: 1.2rem;
+    margin-bottom: var(--spacing-md);
+    opacity: 0.95;
+}
+
+.cta-button {
+    display: inline-block;
+    background-color: var(--white);
+    color: var(--primary-color);
+    padding: var(--spacing-sm) var(--spacing-md);
+    border-radius: var(--radius-lg);
+    font-weight: 700;
+    font-size: 1.1rem;
+    transition: all var(--transition-base);
+    box-shadow: var(--shadow-lg);
+}
+
+.cta-button:hover {
+    transform: translateY(-5px) scale(1.05);
+    box-shadow: 0 12px 32px rgba(0,0,0,0.3);
+    background-color: var(--primary-color);
+    color: var(--white);
+}
+
+/* === MAIN CONTENT === */
+.main-content {
+    padding: var(--spacing-xl) 0;
+}
+
+.content-section {
+    padding-top: 100px; margin-top: -100px;
+    margin-bottom: var(--spacing-xl);
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.6s ease;
+}
+
+.content-section.animate-in {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.section-header {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-md);
+    margin-bottom: var(--spacing-lg);
+    position: relative;
+    padding-bottom: var(--spacing-sm);
+}
+
+.section-header::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100px;
+    height: 4px;
+    background: linear-gradient(90deg, var(--primary-color), transparent);
+}
+
+.section-number {
+    font-family: var(--font-display);
+    font-size: 4rem;
+    color: var(--primary-color);
+    opacity: 0.2;
+    line-height: 1;
+}
+
+.section-title {
+    flex: 1;
+    margin: 0;
+    color: var(--dark);
+}
+
+.back-to-top {
+    color: var(--gray);
+    font-size: 0.9rem;
+    transition: all var(--transition-fast);
+}
+
+.back-to-top:hover {
+    color: var(--primary-color);
+    transform: translateY(-3px);
+}
+
+/* === SECTION HISTORIQUE === */
+.content-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: var(--spacing-lg);
+}
+
+.content-text h3 {
+    color: var(--secondary-color);
+    margin-top: var(--spacing-md);
+    margin-bottom: var(--spacing-sm);
+}
+
+.timeline {
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    padding: var(--spacing-md);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-lg);
+}
+
+.timeline-item {
+    padding: var(--spacing-sm);
+    border-left: 3px solid var(--white);
+    margin-left: var(--spacing-sm);
+    margin-bottom: var(--spacing-md);
+    position: relative;
+}
+
+.timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -9px;
+    top: 0;
+    width: 15px;
+    height: 15px;
+    border-radius: 50%;
+    background-color: var(--white);
+}
+
+.timeline-year {
+    display: block;
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    color: var(--white);
+    margin-bottom: 0.25rem;
+}
+
+.timeline-item p {
+    color: var(--white);
+    margin: 0;
+    font-size: 0.95rem;
+}
+
+/* === SECTION RÈGLES === */
+.rules-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: var(--spacing-md);
+    margin-bottom: var(--spacing-lg);
+}
+
+.rule-card {
+    background: var(--white);
+    padding: var(--spacing-md);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+    transition: all var(--transition-base);
+    border: 2px solid transparent;
+}
+
+.rule-card:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--shadow-lg);
+    border-color: var(--primary-color);
+}
+
+.rule-icon {
+    font-size: 2.5rem;
+    margin-bottom: var(--spacing-sm);
+}
+
+.rule-card h3 {
+    color: var(--secondary-color);
+    margin-bottom: var(--spacing-sm);
+    font-size: 1.3rem;
+}
+
+.video-section {
+    margin-top: var(--spacing-lg);
+}
+
+.video-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+    gap: var(--spacing-md);
+    margin-top: var(--spacing-md);
+}
+
+.video-card {
+    background: var(--white);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: var(--shadow-md);
+}
+
+.video-card iframe {
+    display: block;
+    width: 100%;
+}
+
+.video-card p {
+    padding: var(--spacing-sm);
+    text-align: center;
+    font-weight: 600;
+    color: var(--dark);
+    margin: 0;
+}
+
+/* === SECTION ENTRAÎNEURS === */
+.coaches-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: var(--spacing-md);
+}
+
+.coach-card {
+    background: var(--white);
+    padding: var(--spacing-md);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+    text-align: center;
+    transition: all var(--transition-base);
+    border: 2px solid transparent;
+}
+
+.coach-card:hover {
+    transform: translateY(-10px);
+    box-shadow: var(--shadow-lg);
+    border-color: var(--primary-color);
+}
+
+.coach-photo {
+    margin-bottom: var(--spacing-sm);
+}
+
+.photo-placeholder {
+    width: 120px;
+    height: 120px;
+    margin: 0 auto;
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-display);
+    font-size: 2rem;
+    color: var(--white);
+    box-shadow: var(--shadow-md);
+}
+
+.coach-card h3 {
+    color: var(--dark);
+    margin-bottom: 0.25rem;
+    font-size: 1.4rem;
+}
+
+.coach-role {
+    color: var(--primary-color);
+    font-weight: 600;
+    margin-bottom: var(--spacing-sm);
+}
+
+.coach-bio {
+    font-size: 0.95rem;
+    margin-bottom: var(--spacing-sm);
+}
+
+.coach-certifications {
+    list-style: none;
+    margin-top: var(--spacing-sm);
+}
+
+.coach-certifications li {
+    background-color: var(--gray-light);
+    padding: 0.25rem 0.75rem;
+    border-radius: var(--radius-sm);
+    font-size: 0.85rem;
+    margin-bottom: 0.5rem;
+    color: var(--gray);
+}
+
+/* === SECTION CATÉGORIES === */
+.categories-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: var(--spacing-md);
+}
+
+.category-card {
+    background: var(--white);
+    padding: var(--spacing-md);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+    transition: all var(--transition-base);
+    border-left: 4px solid var(--primary-color);
+}
+
+.category-card:hover {
+    transform: translateX(8px);
+    box-shadow: var(--shadow-lg);
+}
+
+.category-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: var(--spacing-sm);
+}
+
+.category-header h3 {
+    color: var(--secondary-color);
+    margin: 0;
+}
+
+.age-badge {
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    color: var(--white);
+    padding: 0.25rem 0.75rem;
+    border-radius: var(--radius-lg);
+    font-size: 0.85rem;
+    font-weight: 700;
+}
+
+.category-details {
+    list-style: none;
+    margin-top: var(--spacing-sm);
+}
+
+.category-details li {
+    padding: 0.5rem 0;
+    border-bottom: 1px solid var(--gray-light);
+}
+
+.category-details li:last-child {
+    border-bottom: none;
+}
+
+/* === SECTION ENTRAÎNEMENTS === */
+.training-info {
+    display: grid;
+    gap: var(--spacing-lg);
+}
+
+.info-card {
+    background: var(--white);
+    padding: var(--spacing-md);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+}
+
+.info-card h3 {
+    color: var(--secondary-color);
+    margin-bottom: var(--spacing-md);
+    font-size: 1.6rem;
+}
+
+.locations-list {
+    display: grid;
+    gap: var(--spacing-md);
+}
+
+.location-item {
+    padding: var(--spacing-sm);
+    background-color: var(--gray-light);
+    border-radius: var(--radius-md);
+    border-left: 4px solid var(--primary-color);
+}
+
+.location-item h4 {
+    color: var(--dark);
+    margin-bottom: 0.25rem;
+}
+
+.location-item p {
+    margin: 0.25rem 0;
+    font-size: 0.95rem;
+}
+
+.location-details {
+    color: var(--gray);
+    font-size: 0.85rem;
+    font-style: italic;
+}
+
+.schedule-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: var(--spacing-md);
+}
+
+.schedule-day {
+    background-color: var(--gray-light);
+    padding: var(--spacing-sm);
+    border-radius: var(--radius-md);
+}
+
+.schedule-day h4 {
+    color: var(--secondary-color);
+    margin-bottom: var(--spacing-sm);
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid var(--primary-color);
+}
+
+.schedule-day ul {
+    list-style: none;
+}
+
+.schedule-day li {
+    padding: 0.5rem 0;
+    font-size: 0.95rem;
+    color: var(--dark);
+}
+
+.time {
+    color: var(--primary-color);
+    font-weight: 700;
+    margin-right: 0.5rem;
+}
+
+/* === SECTION CALENDRIER === */
+.calendar-wrapper {
+    overflow-x: auto;
+    background: var(--white);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+    margin-bottom: var(--spacing-md);
+}
+
+.calendar-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.calendar-table thead {
+    background: linear-gradient(135deg, var(--secondary-color), var(--secondary-dark));
+    color: var(--white);
+}
+
+.calendar-table th {
+    padding: var(--spacing-sm);
+    text-align: left;
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+    letter-spacing: 1px;
+}
+
+.calendar-table td {
+    padding: var(--spacing-sm);
+    border-bottom: 1px solid var(--gray-light);
+}
+
+.calendar-table tbody tr {
+    transition: background-color var(--transition-fast);
+}
+
+.calendar-table tbody tr:hover {
+    background-color: var(--gray-light);
+}
+
+.match-played {
+    opacity: 0.7;
+}
+
+.match-upcoming.highlight {
+    background-color: rgba(255, 107, 53, 0.1);
+}
+
+.match-upcoming.highlight:hover {
+    background-color: rgba(255, 107, 53, 0.2);
+}
+
+/* Small badge for event types (keeps visual language consistent) */
+.event-badge {
+    display: inline-block;
+    padding: 0.2rem 0.5rem;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 0.85rem;
+    color: var(--white);
+}
+.event-badge.match { background: var(--primary-color); }
+.event-badge.training { background: var(--secondary-color); }
+
+.category-badge {
+    padding: 0.25rem 0.75rem;
+    border-radius: var(--radius-sm);
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--white);
+}
+
+.category-badge.seniors { background-color: #DC3545; }
+.category-badge.juniors { background-color: #FFC107; color: var(--dark); }
+.category-badge.cadets { background-color: #28A745; }
+.category-badge.minimes { background-color: #007BFF; }
+.category-badge.benjamins { background-color: #6F42C1; }
+
+.result {
+    font-weight: 700;
+    padding: 0.25rem 0.5rem;
+    border-radius: var(--radius-sm);
+}
+
+.result.victory {
+    background-color: rgba(40, 167, 69, 0.2);
+    color: var(--success);
+}
+
+.result.defeat {
+    background-color: rgba(220, 53, 69, 0.2);
+    color: var(--danger);
+}
+
+.result.pending {
+    color: var(--gray);
+}
+
+.calendar-legend {
+    background: var(--white);
+    padding: var(--spacing-sm);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-sm);
+}
+
+.calendar-legend h4 {
+    color: var(--secondary-color);
+    margin-bottom: var(--spacing-sm);
+}
+
+.legend-items {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-sm);
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.9rem;
+}
+
+.dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+}
+
+.dot.home { background-color: var(--success); }
+.dot.away { background-color: var(--warning); }
+.dot.victory { background-color: var(--success); }
+.dot.defeat { background-color: var(--danger); }
+.dot.upcoming { background-color: var(--gray); }
+
+/* === SECTION CONTACT === */
+.contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--spacing-lg);
+}
+
+.contact-info {
+    background: var(--white);
+    padding: var(--spacing-md);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+}
+
+.contact-info h3 {
+    color: var(--secondary-color);
+    margin-bottom: var(--spacing-sm);
+}
+
+.contact-details {
+    margin-top: var(--spacing-md);
+}
+
+.contact-item {
+    display: flex;
+    gap: var(--spacing-sm);
+    margin-bottom: var(--spacing-md);
+    padding-bottom: var(--spacing-md);
+    border-bottom: 1px solid var(--gray-light);
+}
+
+.contact-item:last-child {
+    border-bottom: none;
+}
+
+.contact-icon {
+    font-size: 1.5rem;
+}
+
+.contact-item h4 {
+    color: var(--dark);
+    margin-bottom: 0.25rem;
+    font-size: 1rem;
+}
+
+.contact-item p,
+.contact-item a {
+    margin: 0;
+    font-size: 0.95rem;
+}
+
+.social-links {
+    margin-top: var(--spacing-md);
+}
+
+.social-links h4 {
+    color: var(--dark);
+    margin-bottom: var(--spacing-sm);
+}
+
+.social-icons {
+    display: flex;
+    gap: var(--spacing-sm);
+}
+
+.social-icon {
+    width: 50px;
+    height: 50px;
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    color: var(--white);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    transition: all var(--transition-base);
+}
+
+.social-icon:hover {
+    transform: translateY(-5px) scale(1.1);
+    box-shadow: var(--shadow-lg);
+}
+
+.contact-form {
+    background: var(--white);
+    padding: var(--spacing-md);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+}
+
+.contact-form h3 {
+    color: var(--secondary-color);
+    margin-bottom: var(--spacing-md);
+}
+
+.form-group {
+    margin-bottom: var(--spacing-sm);
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    color: var(--dark);
+    font-weight: 600;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 0.75rem;
+    border: 2px solid var(--gray-light);
+    border-radius: var(--radius-md);
+    font-family: var(--font-body);
+    font-size: 1rem;
+    transition: border-color var(--transition-fast);
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: var(--primary-color);
+}
+
+.submit-button {
+    width: 100%;
+    padding: var(--spacing-sm);
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    color: var(--white);
+    border: none;
+    border-radius: var(--radius-md);
+    font-size: 1.1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all var(--transition-base);
+}
+
+.submit-button:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-lg);
+}
+
+/* === FOOTER === */
+.site-footer {
+    background: linear-gradient(135deg, var(--dark) 0%, var(--dark-light) 100%);
+    color: var(--white);
+    padding: var(--spacing-lg) 0 var(--spacing-md);
+    margin-top: var(--spacing-xl);
+}
+
+.footer-content {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: var(--spacing-md);
+    margin-bottom: var(--spacing-md);
+}
+
+.footer-section h4 {
+    color: var(--primary-color);
+    margin-bottom: var(--spacing-sm);
+    font-size: 1.2rem;
+}
+
+.footer-section p {
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 0.95rem;
+}
+
+.footer-section ul {
+    list-style: none;
+}
+
+.footer-section li {
+    margin-bottom: 0.5rem;
+}
+
+.footer-section a {
+    color: rgba(255, 255, 255, 0.8);
+    transition: color var(--transition-fast);
+}
+
+.footer-section a:hover {
+    color: var(--primary-color);
+}
+
+.footer-bottom {
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    padding-top: var(--spacing-md);
+    text-align: center;
+}
+
+.footer-bottom p {
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 0.9rem;
+    margin: 0.5rem 0;
+}
+
+/* === BOUTON RETOUR EN HAUT === */
+.scroll-to-top {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 50px;
+    height: 50px;
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    color: var(--white);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    opacity: 0;
+    pointer-events: none;
+    transition: all var(--transition-base);
+    box-shadow: var(--shadow-lg);
+    z-index: 999;
+}
+
+.scroll-to-top.visible {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.scroll-to-top:hover {
+    transform: translateY(-5px) scale(1.1);
+}
+
+/* === RESPONSIVE === */
+
+/* Tablettes */
+@media (max-width: 968px) {
+    :root {
+        font-size: 15px;
+    }
+    
+    .header-content {
+        flex-direction: column;
+    }
+    
+    .main-nav ul {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+    
+    .hero-title {
+        font-size: 3rem;
+    }
+    
+    .content-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .contact-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .video-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Mobile */
+@media (max-width: 640px) {
+    :root {
+        font-size: 14px;
+        --spacing-lg: 3rem;
+        --spacing-xl: 4rem;
+    }
+    
+    .container {
+        padding: 0 var(--spacing-sm);
+    }
+    
+    .site-header {
+        height: 160px;
+        padding: var(--spacing-sm) 0;
+    }
+    
+    .logo-text h1 {
+        font-size: 1.4rem;
+    }
+    
+    .main-nav ul {
+        gap: 0.5rem;
+    }
+    
+    .nav-link {
+        padding: 0.5rem;
+        font-size: 0.85rem;
+    }
+    
+    .hero {
+        min-height: 400px;
+        padding: var(--spacing-lg) var(--spacing-sm);
+    }
+    
+    .hero-title {
+        font-size: 2.5rem;
+    }
+    
+    .section-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    
+    .section-number {
+        font-size: 3rem;
+    }
+    
+    .rules-grid,
+    .coaches-grid,
+    .categories-grid,
+    .schedule-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    /* Tableau responsive */
+    .calendar-table {
+        font-size: 0.85rem;
+    }
+    
+    .calendar-table thead {
+        display: none;
+    }
+    
+    .calendar-table tr {
+        display: block;
+        margin-bottom: var(--spacing-sm);
+        border: 1px solid var(--gray-light);
+        border-radius: var(--radius-md);
+    }
+    
+    .calendar-table td {
+        display: block;
+        text-align: right;
+        padding: 0.5rem;
+        border-bottom: 1px solid var(--gray-light);
+    }
+    
+    .calendar-table td:last-child {
+        border-bottom: none;
+    }
+    
+    .calendar-table td::before {
+        content: attr(data-label);
+        float: left;
+        font-weight: 700;
+        color: var(--secondary-color);
+    }
+    
+    .scroll-to-top {
+        bottom: 20px;
+        right: 20px;
+        width: 45px;
+        height: 45px;
+    }
+}
+
+/* === ANIMATIONS === */
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+}
+
+.category-badge {
+    animation: pulse 2s ease-in-out infinite;
+}
+
+/* === IMPRESSION === */
+@media print {
+    .site-header,
+    .hero,
+    .back-to-top,
+    .scroll-to-top,
+    .site-footer,
+    .video-section {
+        display: none;
+    }
+    
+    .content-section {
+        page-break-inside: avoid;
+    }
+    
+    body {
+        background: white;
+    }
+}
+
+/* ============================================
+   STYLES SUPPLÉMENTAIRES MAISON DE LA LIGUE
+   ============================================ */
+
+/* === MISSION CARDS === */
+.mission-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: var(--spacing-md);
+    margin-bottom: var(--spacing-lg);
+}
+
+.mission-card {
+    background: var(--white);
+    padding: var(--spacing-md);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+    text-align: center;
+    transition: all var(--transition-base);
+    border: 2px solid transparent;
+}
+
+.mission-card:hover {
+    transform: translateY(-10px);
+    box-shadow: var(--shadow-lg);
+    border-color: var(--primary-color);
+}
+
+.mission-icon {
+    font-size: 3rem;
+    margin-bottom: var(--spacing-sm);
+}
+
+.mission-card h3 {
+    color: var(--secondary-color);
+    margin-bottom: var(--spacing-sm);
+}
+
+.mission-statement {
+    background: linear-gradient(135deg, var(--secondary-color), var(--secondary-dark));
+    padding: var(--spacing-md);
+    border-radius: var(--radius-lg);
+    color: var(--white);
+    box-shadow: var(--shadow-lg);
+}
+
+.mission-statement h3 {
+    color: var(--white);
+    margin-top: var(--spacing-md);
+    margin-bottom: var(--spacing-sm);
+}
+
+.mission-statement h3:first-child {
+    margin-top: 0;
+}
+
+.mission-statement p {
+    color: var(--white);
+    line-height: 1.8;
+}
+
+.values-list {
+    list-style: none;
+    margin-top: var(--spacing-sm);
+}
+
+.values-list li {
+    padding: 0.75rem;
+    background-color: rgba(255, 255, 255, 0.1);
+    margin-bottom: 0.5rem;
+    border-radius: var(--radius-sm);
+    color: var(--white);
+}
+
+/* === FINANCING SECTION === */
+.financing-intro {
+    background: var(--gray-light);
+    padding: var(--spacing-md);
+    border-radius: var(--radius-md);
+    margin-bottom: var(--spacing-lg);
+    border-left: 4px solid var(--primary-color);
+}
+
+.financing-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: var(--spacing-md);
+    margin-bottom: var(--spacing-lg);
+}
+
+.financing-card {
+    background: var(--white);
+    padding: var(--spacing-md);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+    transition: all var(--transition-base);
+}
+
+.financing-card:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--shadow-lg);
+}
+
+.financing-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: var(--spacing-sm);
+    padding-bottom: var(--spacing-sm);
+    border-bottom: 2px solid var(--gray-light);
+}
+
+.financing-header h3 {
+    color: var(--secondary-color);
+    margin: 0;
+    font-size: 1.3rem;
+}
+
+.percentage {
+    font-family: var(--font-display);
+    font-size: 2rem;
+    color: var(--primary-color);
+}
+
+.financing-card ul {
+    list-style: none;
+    margin-bottom: var(--spacing-sm);
+}
+
+.financing-card li {
+    padding: 0.5rem 0;
+    padding-left: 1.5rem;
+    position: relative;
+    color: var(--gray);
+}
+
+.financing-card li::before {
+    content: '✓';
+    position: absolute;
+    left: 0;
+    color: var(--success);
+    font-weight: bold;
+}
+
+.amount {
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    color: var(--white);
+    padding: 0.5rem;
+    border-radius: var(--radius-sm);
+    text-align: center;
+    font-weight: 700;
+    margin: 0;
+}
+
+.budget-info {
+    background: var(--white);
+    padding: var(--spacing-md);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+}
+
+.budget-info h3 {
+    color: var(--secondary-color);
+    margin-bottom: var(--spacing-md);
+}
+
+.expenses-grid {
+    display: grid;
+    gap: var(--spacing-sm);
+}
+
+.expense-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--gray-light);
+    padding: var(--spacing-sm);
+    border-radius: var(--radius-sm);
+}
+
+.expense-label {
+    font-weight: 600;
+    color: var(--dark);
+}
+
+.expense-bar {
+    background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+    color: var(--white);
+    padding: 0.25rem 1rem;
+    border-radius: var(--radius-sm);
+    font-weight: 700;
+    font-size: 0.9rem;
+}
+
+/* === SERVICES SECTION === */
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: var(--spacing-md);
+}
+
+.service-card {
+    background: var(--white);
+    padding: var(--spacing-md);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+    transition: all var(--transition-base);
+    border-left: 4px solid var(--primary-color);
+}
+
+.service-card:hover {
+    transform: translateX(8px);
+    box-shadow: var(--shadow-lg);
+    border-left-width: 8px;
+}
+
+.service-icon {
+    font-size: 2.5rem;
+    margin-bottom: var(--spacing-sm);
+}
+
+.service-card h3 {
+    color: var(--secondary-color);
+    margin-bottom: var(--spacing-sm);
+}
+
+.service-card ul {
+    list-style: none;
+}
+
+.service-card li {
+    padding: 0.5rem 0;
+    padding-left: 1.5rem;
+    position: relative;
+    color: var(--gray);
+    border-bottom: 1px solid var(--gray-light);
+}
+
+.service-card li:last-child {
+    border-bottom: none;
+}
+
+.service-card li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: var(--primary-color);
+    font-weight: bold;
+}
+
+/* === CORRESPONDANCE SECTION === */
+.correspondence-intro {
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    color: var(--dark);
+    padding: var(--spacing-md);
+    border-radius: var(--radius-lg);
+    margin-bottom: var(--spacing-lg);
+    box-shadow: var(--shadow-md);
+}
+
+.correspondence-intro p {
+    color: var(--dark);
+    margin: 0;
+    font-size: 1.1rem;
+}
+
+.building-info {
+    background: var(--white);
+    padding: var(--spacing-md);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+    margin-top: var(--spacing-lg);
+}
+
+.building-info h3 {
+    color: var(--secondary-color);
+    margin-bottom: var(--spacing-md);
+}
+
+.building-floors {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: var(--spacing-md);
+}
+
+.floor {
+    background: var(--gray-light);
+    padding: var(--spacing-sm);
+    border-radius: var(--radius-md);
+    border-left: 4px solid var(--primary-color);
+}
+
+.floor h4 {
+    color: var(--dark);
+    margin-bottom: var(--spacing-sm);
+}
+
+.floor ul {
+    list-style: none;
+}
+
+.floor li {
+    padding: 0.5rem 0;
+    color: var(--gray);
+    font-size: 0.95rem;
+}
+
+/* === DIRECTEUR SECTION === */
+.director-profile {
+    display: grid;
+    grid-template-columns: 300px 1fr;
+    gap: var(--spacing-lg);
+    background: var(--white);
+    padding: var(--spacing-md);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-lg);
+}
+
+.director-photo {
+    text-align: center;
+}
+
+.photo-placeholder.large {
+    width: 250px;
+    height: 250px;
+    margin: 0 auto;
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    border-radius: var(--radius-lg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-display);
+    font-size: 4rem;
+    color: var(--white);
+    box-shadow: var(--shadow-lg);
+}
+
+.director-info h3 {
+    color: var(--dark);
+    font-size: 2rem;
+    margin-bottom: 0.25rem;
+}
+
+.director-title {
+    color: var(--primary-color);
+    font-size: 1.2rem;
+    font-weight: 600;
+    margin-bottom: var(--spacing-md);
+}
+
+.director-bio,
+.director-achievements,
+.director-contact {
+    margin-top: var(--spacing-md);
+    padding-top: var(--spacing-md);
+    border-top: 2px solid var(--gray-light);
+}
+
+.director-bio h4,
+.director-achievements h4,
+.director-contact h4 {
+    color: var(--secondary-color);
+    margin-bottom: var(--spacing-sm);
+}
+
+.director-achievements ul {
+    list-style: none;
+    margin-top: var(--spacing-sm);
+}
+
+.director-achievements li {
+    padding: 0.75rem;
+    background: var(--gray-light);
+    margin-bottom: 0.5rem;
+    border-radius: var(--radius-sm);
+    border-left: 4px solid var(--primary-color);
+    color: var(--dark);
+}
+
+.appointment-cta {
+    margin-top: var(--spacing-md);
+    text-align: center;
+}
+
+/* === RESPONSIVE POUR MAISON DE LA LIGUE === */
+@media (max-width: 968px) {
+    .director-profile {
+        grid-template-columns: 1fr;
+    }
+    
+    .photo-placeholder.large {
+        width: 200px;
+        height: 200px;
+        font-size: 3rem;
+    }
+}
+
+@media (max-width: 640px) {
+    .financing-grid,
+    .services-grid,
+    .building-floors {
+        grid-template-columns: 1fr;
+    }
+    
+    .photo-placeholder.large {
+        width: 150px;
+        height: 150px;
+        font-size: 2.5rem;
+    }
+}
+
+/* ============================================
+   STYLES PAGE D'ACCUEIL MAISON DE LA LIGUE
+   ============================================ */
+
+/* === INTRO MISSION === */
+.mission-intro {
+    background: linear-gradient(135deg, #FF6B35 0%, #004E89 100%);
+    color: white;
+    padding: 2rem;
+    border-radius: 16px;
+    margin-bottom: 3rem;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+.mission-intro p {
+    color: white;
+    font-size: 1.1rem;
+    line-height: 1.8;
+    margin: 0;
+}
+
+/* === STATISTIQUES === */
+.stats-section {
+    margin-top: 4rem;
+    padding: 2rem;
+    background: #F8F9FA;
+    border-radius: 16px;
+}
+
+.stats-section h3 {
+    text-align: center;
+    color: #004E89;
+    margin-bottom: 2rem;
+    font-size: 1.8rem;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 2rem;
+}
+
+.stat-card {
+    background: white;
+    padding: 2rem;
+    border-radius: 16px;
+    text-align: center;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-8px);
+}
+
+.stat-number {
+    display: block;
+    font-family: 'Bebas Neue', cursive;
+    font-size: 3.5rem;
+    color: #FF6B35;
+    line-height: 1;
+    margin-bottom: 0.5rem;
+}
+
+.stat-label {
+    display: block;
+    color: #6C757D;
+    font-weight: 600;
+    font-size: 1rem;
+}
+
+/* === CARTES SPORTS === */
+.sports-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 2rem;
+    margin-top: 2rem;
+}
+
+.sport-card {
+    background: white;
+    border-radius: 24px;
+    padding: 2rem;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+    transition: all 0.3s ease;
+    border: 3px solid transparent;
+    position: relative;
+    overflow: hidden;
+}
+
+.sport-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 6px;
+    background: linear-gradient(90deg, #FF6B35, #004E89);
+}
+
+.sport-card:hover {
+    transform: translateY(-12px);
+    box-shadow: 0 16px 48px rgba(0,0,0,0.2);
+    border-color: #FF6B35;
+}
+
+/* Couleurs spécifiques par sport */
+.karate-card::before {
+    background: linear-gradient(90deg, #C62828, #B71C1C);
+}
+
+.hockey-card::before {
+    background: linear-gradient(90deg, #2196F3, #1976D2);
+}
+
+.rugby-card::before {
+    background: linear-gradient(90deg, #2E7D32, #1B5E20);
+}
+
+.sport-icon {
+    font-size: 4rem;
+    text-align: center;
+    margin-bottom: 1rem;
+    filter: grayscale(30%);
+    transition: filter 0.3s ease;
+}
+
+.sport-card:hover .sport-icon {
+    filter: grayscale(0%);
+}
+
+.sport-card h3 {
+    color: #1A1A2E;
+    font-size: 1.8rem;
+    margin-bottom: 1rem;
+    text-align: center;
+}
+
+.sport-description {
+    text-align: center;
+    color: #6C757D;
+    margin-bottom: 1.5rem;
+    line-height: 1.6;
+}
+
+.sport-stats {
+    display: flex;
+    justify-content: space-around;
+    margin: 1.5rem 0;
+    padding: 1rem;
+    background: #F8F9FA;
+    border-radius: 12px;
+}
+
+.sport-stat {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.sport-stat .stat-value {
+    font-family: 'Bebas Neue', cursive;
+    font-size: 2rem;
+    color: #FF6B35;
+    line-height: 1;
+}
+
+.sport-stat .stat-label {
+    font-size: 0.85rem;
+    color: #6C757D;
+    margin-top: 0.25rem;
+}
+
+.sport-features {
+    list-style: none;
+    margin: 1.5rem 0;
+}
+
+.sport-features li {
+    padding: 0.75rem 0;
+    padding-left: 2rem;
+    position: relative;
+    color: #495057;
+    border-bottom: 1px solid #E9ECEF;
+}
+
+.sport-features li:last-child {
+    border-bottom: none;
+}
+
+.sport-features li::before {
+    content: '✓';
+    position: absolute;
+    left: 0;
+    color: #28A745;
+    font-weight: bold;
+    font-size: 1.2rem;
+}
+
+.sport-link {
+    position: relative;
+    display: block;
+    text-align: center;
+    margin-top: 1.5rem;
+    padding: 1rem;
+    background: linear-gradient(135deg, #FF6B35, #004E89);
+    color: white;
+    border-radius: 12px;
+    font-weight: 700;
+    font-size: 1.1rem;
+    transition: all 0.3s ease;
+    text-decoration: none;
+}
+
+.sport-link:hover {
+    transform: scale(1.05);
+    box-shadow: 0 8px 24px rgba(255, 107, 53, 0.4);
+    color: white;
+}
+
+/* === CORRESPONDENCE INTRO === */
+.correspondence-intro {
+    background: #F8F9FA;
+    padding: 1.5rem;
+    border-radius: 12px;
+    border-left: 4px solid #FF6B35;
+    margin-bottom: 2rem;
+}
+
+/* === RESPONSIVE === */
+@media (max-width: 968px) {
+    .sports-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .stat-number {
+        font-size: 2.5rem;
+    }
+}
+
+@media (max-width: 640px) {
+    .sports-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .sport-card {
+        padding: 1.5rem;
+    }
+    
+    .sport-icon {
+        font-size: 3rem;
+    }
+    
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .stat-number {
+        font-size: 2.5rem;
+    }
+}

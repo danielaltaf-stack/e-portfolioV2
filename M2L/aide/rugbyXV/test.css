@@ -1,0 +1,217 @@
+/* Import de la feuille de style principale */
+@import url('style.css');
+
+/* ============================================
+   STYLES SPÉCIFIQUES SITE MULTI-SPORTS
+   ============================================ */
+
+/* === SÉLECTEUR DE SPORT === */
+.sport-selector {
+    background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+    padding: var(--spacing-lg) 0;
+    margin-top: 0;
+}
+
+.sport-selector h2 {
+    color: var(--white);
+    text-align: center;
+    margin-bottom: var(--spacing-md);
+    font-size: 2rem;
+}
+
+.sport-tabs {
+    display: flex;
+    justify-content: center;
+    gap: var(--spacing-md);
+    flex-wrap: wrap;
+}
+
+.sport-tab {
+    background: rgba(255, 255, 255, 0.15);
+    border: 3px solid transparent;
+    padding: var(--spacing-md) var(--spacing-lg);
+    border-radius: var(--radius-xl);
+    cursor: pointer;
+    transition: all var(--transition-base);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--spacing-xs);
+    min-width: 180px;
+    backdrop-filter: blur(10px);
+}
+
+.sport-tab:hover {
+    background: rgba(255, 255, 255, 0.25);
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-lg);
+}
+
+.sport-tab.active {
+    background: var(--white);
+    border-color: var(--white);
+    transform: translateY(-8px);
+    box-shadow: var(--shadow-lg);
+}
+
+.tab-icon {
+    font-size: 3rem;
+    filter: grayscale(100%);
+    transition: filter var(--transition-base);
+}
+
+.sport-tab:hover .tab-icon,
+.sport-tab.active .tab-icon {
+    filter: grayscale(0%);
+}
+
+.tab-name {
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    color: var(--white);
+    transition: color var(--transition-base);
+}
+
+.sport-tab.active .tab-name {
+    color: var(--primary-color);
+}
+
+/* === CONTENU SPORT === */
+.sport-content {
+    display: none;
+    animation: fadeIn 0.5s ease;
+}
+
+.sport-content.active {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* === HERO SPORT === */
+.hero-sport {
+    background: linear-gradient(135deg, var(--secondary-color) 0%, var(--primary-color) 100%);
+    padding: var(--spacing-xl) var(--spacing-md);
+    text-align: center;
+    border-radius: var(--radius-xl);
+    margin: var(--spacing-lg) 0;
+    box-shadow: var(--shadow-lg);
+}
+
+.hero-sport h2 {
+    color: var(--white);
+    font-size: 3rem;
+    margin-bottom: var(--spacing-sm);
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+}
+
+.hero-sport p {
+    color: var(--white);
+    font-size: 1.3rem;
+    margin: 0;
+    opacity: 0.95;
+}
+
+/* === BADGES ÉVÉNEMENTS === */
+.event-badge {
+    padding: 0.25rem 0.75rem;
+    border-radius: var(--radius-sm);
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--white);
+}
+
+.event-badge.kata {
+    background-color: #9C27B0;
+}
+
+.event-badge.kumite {
+    background-color: #F44336;
+}
+
+.event-badge.grade {
+    background-color: #FF9800;
+}
+
+.event-badge.stage {
+    background-color: #2196F3;
+}
+
+/* === PALETTES DE COULEURS PAR SPORT === */
+
+/* Karaté */
+#sport-karate {
+    --primary-color: #C62828;
+    --primary-dark: #B71C1C;
+    --secondary-color: #212121;
+    --secondary-dark: #000000;
+}
+
+/* Hockey */
+#sport-hockey {
+    --primary-color: #2196F3;
+    --primary-dark: #1976D2;
+    --secondary-color: #C62828;
+    --secondary-dark: #B71C1C;
+}
+
+/* Rugby */
+#sport-rugby {
+    --primary-color: #2E7D32;
+    --primary-dark: #1B5E20;
+    --secondary-color: #8B4513;
+    --secondary-dark: #6B3410;
+}
+
+/* === RESPONSIVE === */
+@media (max-width: 968px) {
+    .sport-tabs {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .sport-tab {
+        width: 100%;
+        max-width: 300px;
+    }
+    
+    .hero-sport h2 {
+        font-size: 2.2rem;
+    }
+}
+
+@media (max-width: 640px) {
+    .sport-selector h2 {
+        font-size: 1.5rem;
+    }
+    
+    .sport-tab {
+        min-width: 150px;
+        padding: var(--spacing-sm) var(--spacing-md);
+    }
+    
+    .tab-icon {
+        font-size: 2.5rem;
+    }
+    
+    .tab-name {
+        font-size: 1.2rem;
+    }
+    
+    .hero-sport h2 {
+        font-size: 1.8rem;
+    }
+    
+    .hero-sport p {
+        font-size: 1.1rem;
+    }
+}

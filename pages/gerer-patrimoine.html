@@ -1,0 +1,101 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gérer le patrimoine informatique</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    .project-img {
+      max-width: 100%;
+      height: auto;
+      border: 1px solid var(--border);
+      margin: 16px 0;
+      display: block;
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-brand" href="../index.html">DA</a>
+  <ul>
+    <li><a href="../index.html">profil</a></li>
+    <li><a href="veille.html">veille</a></li>
+    <li><a href="cv.html">cv & parcours</a></li>
+    <li><a href="synthese.html">synthèse</a></li>
+    <li><a href="inspirations.html">inspirations</a></li>
+    <li><a href="photographie.html">photo</a></li>
+    <li><a href="contact.html">contact</a></li>
+    <li class="dropdown">
+      <button class="dropbtn">compétences ▼</button>
+      <div class="dropdown-content">
+        <a href="gerer-patrimoine.html">Gérer le patrimoine</a>
+        <a href="repondre-incidents.html">Répondre aux incidents et aux demandes</a>
+        <a href="developper-presence.html">Développer la présence en ligne</a>
+        <a href="travailler-projet.html">Travailler en mode projet</a>
+        <a href="mettre-a-disposition.html">Mettre à disposition un service</a>
+        <a href="organiser-developpement.html">Organiser son développement</a>
+      </div>
+    </li>
+  </ul>
+</nav>
+
+<main>
+
+  <div class="page-header">
+    <h1>Gérer le patrimoine informatique</h1>
+    <p>Déploiement et utilisation d'une solution de gestion de parc informatique centralisée.</p>
+  </div>
+
+  <h2>// projet GLPI (gestion libre de parc informatique)</h2>
+
+  <p class="wide" style="margin-bottom:20px;">
+    Dans le cadre de ma formation (Atelier de Professionnalisation SIO), le service informatique m'a confié la mission d'étudier et déployer une solution logicielle pour gérer de fond en comble le parc informatique, l'inventaire matériel et logiciel, et le support (Helpdesk). Mon choix s'est naturellement porté sur <strong>GLPI</strong>.
+  </p>
+
+  <h3 style="margin-top:24px;">1. Benchmark et choix de la solution</h3>
+  <p class="wide">Avant tout déploiement, j'ai réalisé un benchmark pour comparer différentes solutions sur le marché (GLPI, Snipe-IT...). GLPI a été retenu pour sa robustesse, sa forte communauté open-source, et sa pleine intégration à des agents d'inventaire comme GLPI Agent (anciennement FusionInventory).</p>
+
+  <h3 style="margin-top:24px;">2. Installation et Configuration du Serveur</h3>
+  <p class="wide">La VM GLPI a été installée sous Linux. La configuration serveur a nécessité le paramétrage du serveur web (Apache), de PHP et de la base de données (MariaDB). J'ai ensuite configuré GLPI pour refléter la structure réelle de l'organisation.</p>
+
+  <img src="images/glpi_20.png" alt="Interface d'inventaire GLPI" class="project-img">
+  
+  <h3 style="margin-top:24px;">3. Organigramme, Bâtiments et Utilisateurs</h3>
+  <div class="grid-2" style="margin-top:16px;">
+    <div class="block">
+      <p class="block-title">Structuration du parc</p>
+      <p>J'ai répertorié les différents bâtiments, lieux et entités de l'organisation dans GLPI afin que chaque équipement soit géographiquement et logiquement bien assigné.</p>
+    </div>
+    <div class="block">
+      <p class="block-title">Gestion des droits et rôles</p>
+      <p>Création d'utilisateurs avec des habilitations spécifiques (Super-Admin, Technicien, Utilisateur standard) pour respecter les politiques de sécurité (Moindre Privilège).</p>
+    </div>
+  </div>
+
+  <img src="images/glpi_21.png" alt="Gestion des entités et utilisateurs GLPI" class="project-img">
+
+  <h3 style="margin-top:24px;">4. Inventaire Automatisé (GLPI Agent)</h3>
+  <p class="wide">Pour éviter la saisie manuelle et chronophage, l'inventaire du parc informatique a été automatisé via l'installation de <strong>GLPI Agent</strong> sur les postes clients. L'agent remonte automatiquement via le réseau la configuration matérielle (CPU, RAM, Disques) et logicielle de l'ordinateur, pour une gestion exhaustive des actifs.</p>
+
+  <hr>
+
+  <h2>// compétences mobilisées</h2>
+  <div style="margin-top:16px;">
+    <span class="tag">Recenser les ressources numériques</span>
+    <span class="tag">Mettre en place des niveaux d'habilitation</span>
+    <span class="tag">GLPI</span>
+    <span class="tag">Administration Linux</span>
+    <span class="tag">Inventaire réseau</span>
+  </div>
+
+</main>
+
+<footer>
+  <span>Daniel Altaf — BTS SIO SISR 2025</span>
+  <span>Toulouse, France</span>
+</footer>
+
+</body>
+</html>

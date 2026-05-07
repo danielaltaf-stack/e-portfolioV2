@@ -1,0 +1,586 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Daniel Altaf — Inspirations</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    .inspi-intro {
+      max-width: 560px;
+      font-size: 13.5px;
+      line-height: 1.85;
+      color: var(--muted2);
+      margin-bottom: 8px;
+    }
+
+    .filter-bar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+      margin-top: 16px;
+    }
+
+    .filter-btn {
+      background: transparent;
+      border: 1px solid var(--border2);
+      color: var(--muted2);
+      padding: 4px 12px;
+      font-family: var(--mono);
+      font-size: 11px;
+      cursor: pointer;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .filter-btn:hover,
+    .filter-btn.on {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .film-section {
+      margin-top: 0;
+    }
+
+    .film-row {
+      display: grid;
+      grid-template-columns: 28px 1fr 140px 48px;
+      gap: 8px;
+      padding: 7px 4px;
+      border-bottom: 1px solid var(--border);
+      align-items: center;
+    }
+
+    .film-row:hover {
+      border-bottom-color: var(--border2);
+      background: var(--bg2);
+    }
+
+    .film-num {
+      color: var(--border2);
+      font-size: 11px;
+    }
+
+    .film-name {
+      color: var(--text);
+      font-size: 13px;
+    }
+
+    .film-meta {
+      color: var(--muted);
+      font-size: 11px;
+      text-align: right;
+    }
+
+    .film-year {
+      color: var(--muted);
+      font-size: 11px;
+      text-align: right;
+    }
+
+    @media (max-width: 600px) {
+      .film-row {
+        grid-template-columns: 24px 1fr 40px;
+      }
+      .film-meta {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-brand" href="../index.html">DA</a>
+  <ul>
+    <li><a href="../index.html">profil</a></li>
+    <li><a href="veille.html">veille</a></li>
+    <li><a href="cv.html">cv & parcours</a></li>
+    <li><a href="synthese.html">synthèse</a></li>
+    <li><a href="inspirations.html" class="active">inspirations</a></li>
+    <li><a href="photographie.html">photo</a></li>
+    <li><a href="contact.html">contact</a></li>
+  <li class="dropdown">
+      <button class="dropbtn">compétences ▼</button>
+      <div class="dropdown-content">
+        <a href="gerer-patrimoine.html">Gérer le patrimoine</a>
+        <a href="repondre-incidents.html">Répondre aux incidents et aux demandes</a>
+        <a href="developper-presence.html">Développer la présence en ligne</a>
+        <a href="travailler-projet.html">Travailler en mode projet</a>
+        <a href="mettre-a-disposition.html">Mettre à disposition un service</a>
+        <a href="organiser-developpement.html">Organiser son développement</a>
+      </div>
+    </li>
+  </ul>
+</nav>
+
+<main>
+
+  <div class="page-header">
+    <h1>Inspirations</h1>
+    <p>L'art n'est pas qu'une esthétique, c'est une donnée brute que je traite au quotidien.</p>
+  </div>
+
+  <p class="inspi-intro">
+    Du grain imparfait d'une pellicule 35mm aux fréquences d'un vinyle, je cherche l'humanité cachée derrière la technique. Je vis la culture comme je code : en cherchant l'élégance dans la complexité et la structure dans le chaos.
+  </p>
+
+  <hr>
+
+  <h2>// cinéma — films notés 5/5</h2>
+
+  <div class="filter-bar">
+    <button class="filter-btn on" data-filter="all">Tous</button>
+    <button class="filter-btn" data-filter="ghibli">Ghibli</button>
+    <button class="filter-btn" data-filter="spider">Spider-Man</button>
+    <button class="filter-btn" data-filter="classiques">Classiques</button>
+    <button class="filter-btn" data-filter="horreur">Horreur</button>
+    <button class="filter-btn" data-filter="anime">Animé</button>
+  </div>
+
+  <div class="film-section" id="filmList">
+
+    <div class="film-row" data-cat="classiques">
+      <span class="film-num">01</span>
+      <span class="film-name">Le Silence des agneaux</span>
+      <span class="film-meta">Jonathan Demme</span>
+      <span class="film-year">1991</span>
+    </div>
+
+    <div class="film-row" data-cat="classiques">
+      <span class="film-num">02</span>
+      <span class="film-name">Pulp Fiction</span>
+      <span class="film-meta">Quentin Tarantino</span>
+      <span class="film-year">1994</span>
+    </div>
+
+    <div class="film-row" data-cat="classiques">
+      <span class="film-num">03</span>
+      <span class="film-name">Kill Bill : Volume 1</span>
+      <span class="film-meta">Quentin Tarantino</span>
+      <span class="film-year">2003</span>
+    </div>
+
+    <div class="film-row" data-cat="classiques">
+      <span class="film-num">04</span>
+      <span class="film-name">Forrest Gump</span>
+      <span class="film-meta">Robert Zemeckis</span>
+      <span class="film-year">1994</span>
+    </div>
+
+    <div class="film-row" data-cat="classiques">
+      <span class="film-num">05</span>
+      <span class="film-name">Matrix</span>
+      <span class="film-meta">Lana Wachowski</span>
+      <span class="film-year">1999</span>
+    </div>
+
+    <div class="film-row" data-cat="classiques">
+      <span class="film-num">06</span>
+      <span class="film-name">Interstellar</span>
+      <span class="film-meta">Christopher Nolan</span>
+      <span class="film-year">2014</span>
+    </div>
+
+    <div class="film-row" data-cat="classiques">
+      <span class="film-num">07</span>
+      <span class="film-name">Fight Club</span>
+      <span class="film-meta">David Fincher</span>
+      <span class="film-year">1999</span>
+    </div>
+
+    <div class="film-row" data-cat="classiques">
+      <span class="film-num">08</span>
+      <span class="film-name">Gladiator</span>
+      <span class="film-meta">Ridley Scott</span>
+      <span class="film-year">2000</span>
+    </div>
+
+    <div class="film-row" data-cat="classiques">
+      <span class="film-num">09</span>
+      <span class="film-name">Intouchables</span>
+      <span class="film-meta">Éric Toledano</span>
+      <span class="film-year">2011</span>
+    </div>
+
+    <div class="film-row" data-cat="classiques">
+      <span class="film-num">10</span>
+      <span class="film-name">American Psycho</span>
+      <span class="film-meta">Mary Harron</span>
+      <span class="film-year">2000</span>
+    </div>
+
+    <div class="film-row" data-cat="classiques">
+      <span class="film-num">11</span>
+      <span class="film-name">Le Loup de Wall Street</span>
+      <span class="film-meta">Martin Scorsese</span>
+      <span class="film-year">2013</span>
+    </div>
+
+    <div class="film-row" data-cat="classiques">
+      <span class="film-num">12</span>
+      <span class="film-name">The Truman Show</span>
+      <span class="film-meta">Peter Weir</span>
+      <span class="film-year">1998</span>
+    </div>
+
+    <div class="film-row" data-cat="classiques">
+      <span class="film-num">13</span>
+      <span class="film-name">Parasite</span>
+      <span class="film-meta">Bong Joon-ho</span>
+      <span class="film-year">2019</span>
+    </div>
+
+    <div class="film-row" data-cat="classiques">
+      <span class="film-num">14</span>
+      <span class="film-name">La Haine</span>
+      <span class="film-meta">Mathieu Kassovitz</span>
+      <span class="film-year">1995</span>
+    </div>
+
+    <div class="film-row" data-cat="classiques">
+      <span class="film-num">15</span>
+      <span class="film-name">Joker</span>
+      <span class="film-meta">Todd Phillips</span>
+      <span class="film-year">2019</span>
+    </div>
+
+    <div class="film-row" data-cat="classiques">
+      <span class="film-num">16</span>
+      <span class="film-name">Le Dictateur</span>
+      <span class="film-meta">Charlie Chaplin</span>
+      <span class="film-year">1940</span>
+    </div>
+
+    <div class="film-row" data-cat="classiques">
+      <span class="film-num">17</span>
+      <span class="film-name">Il faut sauver le soldat Ryan</span>
+      <span class="film-meta">Steven Spielberg</span>
+      <span class="film-year">1998</span>
+    </div>
+
+    <div class="film-row" data-cat="classiques">
+      <span class="film-num">18</span>
+      <span class="film-name">Le Cercle des poètes disparus</span>
+      <span class="film-meta">Peter Weir</span>
+      <span class="film-year">1989</span>
+    </div>
+
+    <div class="film-row" data-cat="classiques">
+      <span class="film-num">19</span>
+      <span class="film-name">Titanic</span>
+      <span class="film-meta">James Cameron</span>
+      <span class="film-year">1997</span>
+    </div>
+
+    <div class="film-row" data-cat="classiques">
+      <span class="film-num">20</span>
+      <span class="film-name">Le Miroir</span>
+      <span class="film-meta">Andreï Tarkovski</span>
+      <span class="film-year">1975</span>
+    </div>
+
+    <div class="film-row" data-cat="classiques">
+      <span class="film-num">21</span>
+      <span class="film-name">Le Garçon au pyjama rayé</span>
+      <span class="film-meta">Mark Herman</span>
+      <span class="film-year">2008</span>
+    </div>
+
+    <div class="film-row" data-cat="classiques">
+      <span class="film-num">22</span>
+      <span class="film-name">Indiana Jones et la dernière croisade</span>
+      <span class="film-meta">Steven Spielberg</span>
+      <span class="film-year">1989</span>
+    </div>
+
+    <div class="film-row" data-cat="classiques">
+      <span class="film-num">23</span>
+      <span class="film-name">Retour vers le futur</span>
+      <span class="film-meta">Robert Zemeckis</span>
+      <span class="film-year">1985</span>
+    </div>
+
+    <div class="film-row" data-cat="classiques">
+      <span class="film-num">24</span>
+      <span class="film-name">Arrête-moi si tu peux</span>
+      <span class="film-meta">Steven Spielberg</span>
+      <span class="film-year">2002</span>
+    </div>
+
+    <div class="film-row" data-cat="classiques">
+      <span class="film-num">25</span>
+      <span class="film-name">La Revanche d'une blonde</span>
+      <span class="film-meta">Robert Luketic</span>
+      <span class="film-year">2001</span>
+    </div>
+
+    <!-- GHIBLI -->
+    <div class="film-row" data-cat="ghibli">
+      <span class="film-num">26</span>
+      <span class="film-name">Le Voyage de Chihiro</span>
+      <span class="film-meta">Hayao Miyazaki</span>
+      <span class="film-year">2001</span>
+    </div>
+
+    <div class="film-row" data-cat="ghibli">
+      <span class="film-num">27</span>
+      <span class="film-name">Princesse Mononoké</span>
+      <span class="film-meta">Hayao Miyazaki</span>
+      <span class="film-year">1997</span>
+    </div>
+
+    <div class="film-row" data-cat="ghibli">
+      <span class="film-num">28</span>
+      <span class="film-name">Le Château ambulant</span>
+      <span class="film-meta">Hayao Miyazaki</span>
+      <span class="film-year">2004</span>
+    </div>
+
+    <div class="film-row" data-cat="ghibli">
+      <span class="film-num">29</span>
+      <span class="film-name">Mon voisin Totoro</span>
+      <span class="film-meta">Hayao Miyazaki</span>
+      <span class="film-year">1988</span>
+    </div>
+
+    <div class="film-row" data-cat="ghibli">
+      <span class="film-num">30</span>
+      <span class="film-name">Kiki la petite sorcière</span>
+      <span class="film-meta">Hayao Miyazaki</span>
+      <span class="film-year">1989</span>
+    </div>
+
+    <div class="film-row" data-cat="ghibli">
+      <span class="film-num">31</span>
+      <span class="film-name">Le Château dans le ciel</span>
+      <span class="film-meta">Hayao Miyazaki</span>
+      <span class="film-year">1986</span>
+    </div>
+
+    <div class="film-row" data-cat="ghibli">
+      <span class="film-num">32</span>
+      <span class="film-name">Souvenirs de Marnie</span>
+      <span class="film-meta">Hiromasa Yonebayashi</span>
+      <span class="film-year">2014</span>
+    </div>
+
+    <div class="film-row" data-cat="ghibli">
+      <span class="film-num">33</span>
+      <span class="film-name">Si tu tends l'oreille</span>
+      <span class="film-meta">Yoshifumi Kondo</span>
+      <span class="film-year">1995</span>
+    </div>
+
+    <div class="film-row" data-cat="ghibli">
+      <span class="film-num">34</span>
+      <span class="film-name">Le Tombeau des lucioles</span>
+      <span class="film-meta">Isao Takahata</span>
+      <span class="film-year">1988</span>
+    </div>
+
+    <!-- SPIDER-MAN -->
+    <div class="film-row" data-cat="spider">
+      <span class="film-num">35</span>
+      <span class="film-name">Spider-Man : No Way Home</span>
+      <span class="film-meta">Jon Watts</span>
+      <span class="film-year">2021</span>
+    </div>
+
+    <div class="film-row" data-cat="spider">
+      <span class="film-num">36</span>
+      <span class="film-name">Spider-Man : Across the Spider-Verse</span>
+      <span class="film-meta">Kemp Powers</span>
+      <span class="film-year">2023</span>
+    </div>
+
+    <div class="film-row" data-cat="spider">
+      <span class="film-num">37</span>
+      <span class="film-name">Spider-Man : New Generation</span>
+      <span class="film-meta">Bob Persichetti</span>
+      <span class="film-year">2018</span>
+    </div>
+
+    <div class="film-row" data-cat="spider">
+      <span class="film-num">38</span>
+      <span class="film-name">Spider-Man : Homecoming</span>
+      <span class="film-meta">Jon Watts</span>
+      <span class="film-year">2017</span>
+    </div>
+
+    <div class="film-row" data-cat="spider">
+      <span class="film-num">39</span>
+      <span class="film-name">Spider-Man 3</span>
+      <span class="film-meta">Sam Raimi</span>
+      <span class="film-year">2007</span>
+    </div>
+
+    <!-- HORREUR -->
+    <div class="film-row" data-cat="horreur">
+      <span class="film-num">40</span>
+      <span class="film-name">Nosferatu</span>
+      <span class="film-meta">Robert Eggers</span>
+      <span class="film-year">2024</span>
+    </div>
+
+    <div class="film-row" data-cat="horreur">
+      <span class="film-num">41</span>
+      <span class="film-name">Sinister</span>
+      <span class="film-meta">Scott Derrickson</span>
+      <span class="film-year">2012</span>
+    </div>
+
+    <div class="film-row" data-cat="horreur">
+      <span class="film-num">42</span>
+      <span class="film-name">Get Out</span>
+      <span class="film-meta">Jordan Peele</span>
+      <span class="film-year">2017</span>
+    </div>
+
+    <div class="film-row" data-cat="horreur">
+      <span class="film-num">43</span>
+      <span class="film-name">It Follows</span>
+      <span class="film-meta">David Robert Mitchell</span>
+      <span class="film-year">2015</span>
+    </div>
+
+    <div class="film-row" data-cat="horreur">
+      <span class="film-num">44</span>
+      <span class="film-name">Incantation</span>
+      <span class="film-meta">Kevin Ko</span>
+      <span class="film-year">2022</span>
+    </div>
+
+    <div class="film-row" data-cat="horreur">
+      <span class="film-num">45</span>
+      <span class="film-name">His House</span>
+      <span class="film-meta">Remi Weekes</span>
+      <span class="film-year">2020</span>
+    </div>
+
+    <!-- ANIMÉ -->
+    <div class="film-row" data-cat="anime">
+      <span class="film-num">46</span>
+      <span class="film-name">Your Name.</span>
+      <span class="film-meta">Makoto Shinkai</span>
+      <span class="film-year">2016</span>
+    </div>
+
+    <div class="film-row" data-cat="anime">
+      <span class="film-num">47</span>
+      <span class="film-name">5 centimètres par seconde</span>
+      <span class="film-meta">Makoto Shinkai</span>
+      <span class="film-year">2007</span>
+    </div>
+
+    <div class="film-row" data-cat="anime">
+      <span class="film-num">48</span>
+      <span class="film-name">Silent Voice</span>
+      <span class="film-meta">Naoko Yamada</span>
+      <span class="film-year">2016</span>
+    </div>
+
+    <div class="film-row" data-cat="anime">
+      <span class="film-num">49</span>
+      <span class="film-name">Devilman Crybaby</span>
+      <span class="film-meta">Masaaki Yuasa</span>
+      <span class="film-year">2018</span>
+    </div>
+
+    <div class="film-row" data-cat="anime">
+      <span class="film-num">50</span>
+      <span class="film-name">Chainsaw Man – Le Film : L'arc de Reze</span>
+      <span class="film-meta">Tatsuya Yoshihara</span>
+      <span class="film-year">2025</span>
+    </div>
+
+    <div class="film-row" data-cat="anime">
+      <span class="film-num">51</span>
+      <span class="film-name">JUJUTSU KAISEN : Exécution</span>
+      <span class="film-meta">Sungphil Noh</span>
+      <span class="film-year">2025</span>
+    </div>
+
+  </div>
+
+  <hr>
+
+  <h2>// séries</h2>
+
+  <div class="film-section">
+    <div class="film-row">
+      <span class="film-num">01</span>
+      <span class="film-name">Stranger Things</span>
+      <span class="film-meta">Duffer Brothers</span>
+      <span class="film-year">2016</span>
+    </div>
+    <div class="film-row">
+      <span class="film-num">02</span>
+      <span class="film-name">Gilmore Girls</span>
+      <span class="film-meta">Amy Sherman-Palladino</span>
+      <span class="film-year">2000</span>
+    </div>
+    <div class="film-row">
+      <span class="film-num">03</span>
+      <span class="film-name">Beastars</span>
+      <span class="film-meta">Studio Orange</span>
+      <span class="film-year">2019</span>
+    </div>
+    <div class="film-row">
+      <span class="film-num">04</span>
+      <span class="film-name">The Good Doctor</span>
+      <span class="film-meta">David Shore</span>
+      <span class="film-year">2017</span>
+    </div>
+  </div>
+
+  <hr>
+
+  <h2>// musique</h2>
+
+  <p class="wide">Vinyle principalement. Jazz, soul, funk des années 60–70, quelques classiques rock. J'écoute aussi beaucoup de bandes originales de films.</p>
+
+  <div style="margin-top:12px;">
+    <span class="tag">Miles Davis</span>
+    <span class="tag">Pink Floyd</span>
+    <span class="tag">Ennio Morricone</span>
+    <span class="tag">Hans Zimmer</span>
+    <span class="tag">John Williams</span>
+    <span class="tag">Joe Hisaishi</span>
+    <span class="tag">Kendrick Lamar</span>
+    <span class="tag">Mac Miller</span>
+  </div>
+
+</main>
+
+<footer>
+  <span>Daniel Altaf — BTS SIO SISR 2025</span>
+  <span>Toulouse, France</span>
+</footer>
+
+<script>
+  // filtre films par catégorie
+  document.querySelectorAll('.filter-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('on'));
+      btn.classList.add('on');
+
+      const filter = btn.dataset.filter;
+      document.querySelectorAll('#filmList .film-row').forEach(row => {
+        if (filter === 'all' || row.dataset.cat === filter) {
+          row.style.display = '';
+        } else {
+          row.style.display = 'none';
+        }
+      });
+    });
+  });
+</script>
+
+</body>
+</html>
+
+
+
